@@ -1,0 +1,88 @@
+#include <iostream>
+#include <vector>
+#include <limits>
+
+using namespace std;
+
+// Constantes del juego
+const int FILAS = 6;
+const int COLUMNAS = 7;
+const char VACIO = '.';
+const char JUGADOR1 = 'X';
+const char JUGADOR2 = 'O';
+
+// Clase principal del juego Conecta 4
+class Conecta4 {
+private:
+    vector<vector<char>> tablero;
+    char jugadorActual;
+    
+public:
+    // Constructor: inicializa el tablero vacío
+    Conecta4() {
+        tablero.resize(FILAS, vector<char>(COLUMNAS, VACIO));
+        jugadorActual = JUGADOR1;
+    }
+    
+    // Muestra el tablero en consola
+    void mostrarTablero() {
+        cout << "\n  1 2 3 4 5 6 7" << endl;
+        cout << " +-+-+-+-+-+-+-+" << endl;
+        
+        for (int i = 0; i < FILAS; i++) {
+            cout << " |";
+            for (int j = 0; j < COLUMNAS; j++) {
+                cout << tablero[i][j] << "|";
+            }
+            cout << endl;
+        }
+        cout << " +-+-+-+-+-+-+-+" << endl;
+        cout << "  1 2 3 4 5 6 7" << endl;
+    }
+    
+    // Verifica si una columna está llena
+    bool columnaLlena(int col) {
+        return tablero[0][col] != VACIO;
+    }
+    
+    // Coloca una ficha en la columna especificada
+    bool colocarFicha(int col) {
+        if (col < 0 || col >= COLUMNAS || columnaLlena(col)) {
+            return false;
+        }
+        
+        // La ficha cae hasta la posición más baja disponible
+        for (int i = FILAS - 1; i >= 0; i--) {
+            if (tablero[i][col] == VACIO) {
+                tablero[i][col] = jugadorActual;
+                return true;
+            }
+        }
+        return false;
+    }
+    
+    // Verifica si hay 4 fichas consecutivas desde una posición dada
+    bool verificarDireccion(int fila, int col, int deltaFila, int deltaCol) {
+        char ficha = tablero[fila][col];
+        if (ficha == VACIO) return false;
+        
+        int count = 0;
+        for (int i = 0; i < 4; i++) {
+            int nuevaFila = fila + i * deltaFila;
+            int nuevaCol = col + i * deltaCol;
+            
+            // Verificar límites del tablero
+            if (nuevaFila < 0 || nuevaFila >= FILAS || 
+                nuevaCol < 0 || nuevaCol >= COLUMNAS) {
+                return false;
+            }
+            
+            if (tablero[nuevaFila][nuevaCol] == ficha) {
+                count++;
+            } else {
+                break;
+            }
+        }
+        
+        return count == 4;
+    }
