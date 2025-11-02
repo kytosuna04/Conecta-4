@@ -86,3 +86,61 @@ public:
         
         return count == 4;
     }
+
+ // Verifica si hay un ganador en el tablero
+    bool hayGanador() {
+        // Verificar todas las posiciones posibles
+        for (int i = 0; i < FILAS; i++) {
+            for (int j = 0; j < COLUMNAS; j++) {
+                // Horizontal (→)
+                if (verificarDireccion(i, j, 0, 1)) return true;
+                
+                // Vertical (↓)
+                if (verificarDireccion(i, j, 1, 0)) return true;
+                
+                // Diagonal descendente (↘)
+                if (verificarDireccion(i, j, 1, 1)) return true;
+                
+                // Diagonal ascendente (↗)
+                if (verificarDireccion(i, j, -1, 1)) return true;
+            }
+        }
+        return false;
+    }
+    
+    // Verifica si el tablero está completamente lleno
+    bool tableroLleno() {
+        for (int j = 0; j < COLUMNAS; j++) {
+            if (!columnaLlena(j)) {
+                return false;
+            }
+        }
+        return true;
+    }
+    
+    // Cambia el turno al siguiente jugador
+    void cambiarTurno() {
+        jugadorActual = (jugadorActual == JUGADOR1) ? JUGADOR2 : JUGADOR1;
+    }
+    
+    // Obtiene el jugador actual
+    char obtenerJugadorActual() {
+        return jugadorActual;
+    }
+    
+    // Obtiene el número del jugador actual (1 o 2)
+    int obtenerNumeroJugador() {
+        return (jugadorActual == JUGADOR1) ? 1 : 2;
+    }
+    
+    // Reinicia el tablero para una nueva partida
+    void reiniciar() {
+        for (int i = 0; i < FILAS; i++) {
+            for (int j = 0; j < COLUMNAS; j++) {
+                tablero[i][j] = VACIO;
+            }
+        }
+        jugadorActual = JUGADOR1;
+    }
+};
+
