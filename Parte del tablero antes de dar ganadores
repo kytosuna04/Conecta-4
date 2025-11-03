@@ -144,3 +144,92 @@ public:
     }
 };
 
+// Función para limpiar el buffer de entrada
+void limpiarBuffer() {
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+}
+
+// Función para obtener una jugada válida del usuario
+int obtenerJugada() {
+    int columna;
+    cout << "Ingrese el número de columna (1-7): ";
+    
+    while (!(cin >> columna) || columna < 1 || columna > 7) {
+        cout << "Entrada inválida. Ingrese un número entre 1 y 7: ";
+        limpiarBuffer();
+    }
+    
+    return columna - 1; // Convertir a índice 0-6
+}
+
+// Función para preguntar si desean jugar otra partida
+bool jugarOtraPartida() {
+    char respuesta;
+    cout << "\n¿Desean jugar otra partida? (S/N): ";
+    cin >> respuesta;
+    limpiarBuffer();
+    
+    return (respuesta == 'S' || respuesta == 's');
+}
+
+// Función principal del juego
+void jugar() {
+    Conecta4 juego;
+    bool continuarJugando = true;
+    
+    cout << "==================================" << endl;
+    cout << "    JUEGA CONECTA 4" << endl;
+    cout << "==================================" << endl;
+    cout << "Jugador 1: X" << endl;
+    cout << "Jugador 2: O" << endl;
+    cout << "==================================" << endl;
+    
+    while (continuarJugando) {
+        juego.reiniciar();
+        bool juegoActivo = true;
+        
+        while (juegoActivo) {
+            juego.mostrarTablero();
+            
+            cout << "\nTurno del Jugador " << juego.obtenerNumeroJugador() 
+                 << " (" << juego.obtenerJugadorActual() << ")" << endl;
+            
+            int columna = obtenerJugada();
+            
+            // Intentar colocar la ficha
+            if (!juego.colocarFicha(columna)) {
+                cout << "\n¡Columna llena o inválida! Intente con otra columna." << endl;
+                continue;
+            }
+            
+            // Verificar si hay ganador
+            if (juego.hayGanador()) {
+                juego.mostrarTablero();
+                cout << "\n¡¡¡FELICIDADES!!!" << endl;
+                cout << "¡El Jugador " << juego.obtenerNumeroJugador() 
+                     << " (" << juego.obtenerJugadorActual() << ") ha ganado!" << endl;
+                juegoActivo = false;
+            }
+            // Verificar si hay empate
+            else if (juego.tableroLleno()) {
+                juego.mostrarTablero();
+                cout << "\n¡EMPATE! El tablero está lleno y no hay ganador." << endl;
+                juegoActivo = false;
+            }
+            else {
+                // Cambiar turno
+                juego.cambiarTurno();
+            }
+        }
+        
+        continuarJugando = jugarOtraPartida();
+    }
+    
+    cout << "\n¡Gracias por jugar a Conecta 4!" << endl;
+}
+
+int main() {
+    jugar();
+    return 0;
+}
